@@ -42,3 +42,43 @@ if ("IntersectionObserver" in window) {
 
   sections.forEach((section) => observer.observe(section));
 }
+
+// Email form submission using Web3Forms API
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const button = document.getElementById("submit-btn");
+    const status = document.getElementById("form-status");
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: new FormData(contactForm)
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+        status.textContent = "Thank you! Your message has been sent.";
+        contactForm.reset();
+      } else {
+        status.textContent = "Unable to send. Please try again.";
+      }
+    } catch (error) {
+      status.textContent = "Something went wrong. Please try again.";
+    }
+
+    button.disabled = false;
+    button.textContent = "Send Message ↗";
+  });
+}
+
